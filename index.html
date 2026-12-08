@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marathi STT Final Report</title>
-<meta name="claude:search" content="A clear final report on which speech-to-text model transcribes Marathi best, recommending ElevenLabs Scribe. It explains the test method, then shows a verdict, a ranking table of eight models across two audio tests, model-by-model strengths and errors, notes on untested AWS Transcribe and Google Chirp 3, steps to switch providers in Recall.ai, a glossary, a clarity checklist, side-by-side transcript examples, pricing per meeting hour and reasons to choose. Clean white and ink layout with a pink accent, like a vendor benchmark or evaluation summary.">
+<meta name="claude:search" content="A clear final report on which speech-to-text model transcribes Marathi best, recommending ElevenLabs Scribe. It explains the test method, then shows a verdict, a ranking table of eight models across two audio tests, model-by-model strengths and errors, notes on untested AWS Transcribe and Google Chirp 3, steps to switch providers in Recall.ai, results of re-running Gladia and AssemblyAI with Marathi selected, a clarity checklist, side-by-side transcript examples, pricing per meeting hour and reasons to choose. Clean white and ink layout with a pink accent, like a vendor benchmark or evaluation summary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -228,25 +228,13 @@ code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;ove
 .two ul{margin:0;padding-left:1.1em;display:grid;gap:10px}
 footer{background:var(--hero);color:#b4ccd4;font-size:14px}
 </style>
-<section class="band" id="glossary"><div class="wrap">
-  <h2>Terms used in this report</h2>
-  <div class="grid3">
-    <div class="box"><h3>Wrong words per 100</h3><p>Our estimate of how many words in every hundred were wrong, missing or extra. It approximates word error rate (WER) but was not measured against a hand-checked reference.</p></div>
-    <div class="box"><h3>Code-switching</h3><p>Mixing English words into Marathi sentences, as in "Wallet मध्ये पैसे आहेत". Most Fin9 meetings will have it.</p></div>
-    <div class="box"><h3>Speaker labels (diarization)</h3><p>Marking which person said each sentence. Recall.ai does this for online meetings; providers do it for single-microphone recordings.</p></div>
-    <div class="box"><h3>Batch vs real-time</h3><p>Batch transcribes a finished recording after the meeting. Real-time (streaming) transcribes while people are speaking, for live captions or a live assistant.</p></div>
-    <div class="box"><h3>BYOK</h3><p>Bring your own key: Fin9 adds its own provider API key in Recall.ai and pays the provider directly, on top of Recall's recording fee.</p></div>
-    <div class="box"><h3>Skipped audio and invented text</h3><p>Parts of the recording missing from the transcript, or words that were never said, such as Rev AI repeating one line for 12 minutes.</p></div>
-  </div>
-</div></section>
-
-<section class="band alt" id="next"><div class="wrap">
+<section class="band" id="next"><div class="wrap">
   <h2>Before rollout: one check on real Fin9 meetings</h2>
   <div class="two">
     <div><h3>Limits of this test</h3><ul>
       <li>Two recordings, both with two speakers; no noisy meeting with three or more people yet.</li>
       <li>Error rates are careful estimates from reading the transcripts, not measured word error rate.</li>
-      <li>Gladia and AssemblyAI may have auto-detected Hindi; neither was re-run with Marathi selected.</li>
+      <li>Gladia and AssemblyAI were re-run with Marathi selected explicitly; their output barely changed, so their weakness is the Marathi model itself, not language detection.</li>
       <li>AWS Transcribe, Google Chirp 3 and Recall.ai's built-in transcription were not tested.</li>
     </ul></div>
     <div><h3>Next steps</h3><ul>
@@ -264,14 +252,14 @@ footer{background:var(--hero);color:#b4ccd4;font-size:14px}
 const rkH=["#","Model","Verdict","Wrong words per 100 (15-min)","6.5-min test","Skipped audio","Speaker labels","Cost/hr with Recall"];
 const B={best:"Best",good:"Good",poor:"Poor",bad:"Unusable"};
 const rank=[[1,"ElevenLabs Scribe","best",3,6,"~5–10","None","Yes, with timestamps","$0.70"],[2,"Deepgram Nova-3","good",10,15,"~10–15","2 short parts","Yes, but splits sentences","$0.81"],[3,"Speechmatics","good",10,15,"~15–20","None","No","$0.90"],[4,"Gladia","poor",30,40,"40+","Several parts","No","≈€0.27 + $0.50"],[5,"AssemblyAI","poor",35,45,"~35–45","None","Yes, but splits turns","$0.65"],[6,"Grok STT","bad",20,30,"~25–30","About 60% of audio","Not in copied text","$0.60"],[7,"Deepgram Whisper","bad",45,60,"not tested","Large parts","Partly","$0.79"],[8,"Rev AI","bad",35,45,"not tested","About 85%: one line repeated for 12 min","3 speakers for 2 people","$0.70"]];
-document.getElementById("rank").innerHTML=rank.map(([r,n,v,lo,hi,t6,skip,spk,c])=>`<tr${r==1?' class="win"':""}><td class="rk" data-l="${rkH[0]}">${r}</td><td data-l="${rkH[1]}"><b>${n}</b></td><td data-l="${rkH[2]}"><span class="badge b-${v}">${B[v]}</span></td><td data-l="${rkH[3]}"><div class="mini"><span><i style="width:${hi/60*100}%"></i></span><em>~${lo}–${hi}${r==6?"*":r==8?"†":""}</em></div></td><td data-l="${rkH[4]}" class="num">${t6}</td><td data-l="${rkH[5]}">${skip}</td><td data-l="${rkH[6]}">${spk}</td><td data-l="${rkH[7]}" class="num">${c}</td></tr>`).join("")+`<tr><td colspan="8" class="k" style="border:0;padding-top:12px">* Grok's count covers only the ~40% of the audio it transcribed; it does not list Marathi as a supported language. † Rev AI's count covers only the first ~2.5 minutes; after that it repeated one invented phrase until the end. AWS Transcribe and Google Chirp 3 were not tested (see below).</td></tr>`;
+document.getElementById("rank").innerHTML=rank.map(([r,n,v,lo,hi,t6,skip,spk,c])=>`<tr${r==1?' class="win"':""}><td class="rk" data-l="${rkH[0]}">${r}</td><td data-l="${rkH[1]}"><b>${n}</b></td><td data-l="${rkH[2]}"><span class="badge b-${v}">${B[v]}</span></td><td data-l="${rkH[3]}"><div class="mini"><span><i style="width:${hi/60*100}%"></i></span><em>~${lo}–${hi}${r==6?"*":r==8?"†":""}</em></div></td><td data-l="${rkH[4]}" class="num">${t6}</td><td data-l="${rkH[5]}">${skip}</td><td data-l="${rkH[6]}">${spk}</td><td data-l="${rkH[7]}" class="num">${c}</td></tr>`).join("")+`<tr><td colspan="8" class="k" style="border:0;padding-top:12px">* Grok's count covers only the ~40% of the audio it transcribed; it does not list Marathi as a supported language. † Rev AI's count covers only the first ~2.5 minutes; after that it repeated one invented phrase until the end. Gladia and AssemblyAI were also re-run with Marathi selected; the results barely changed (AssemblyAI ~30–40, Gladia unchanged). AWS Transcribe and Google Chirp 3 were not tested (see below).</td></tr>`;
 
 const mc=[
 ["ElevenLabs Scribe v3","best","~3–6","~5–10",["Correct Marathi grammar and verb forms throughout","Every name and number right: संजय राऊत, सुप्रिया सुळे, एकशे वीस, 33%","English terms kept in Latin script: consolidate, Police Investigation, Operation Sindoor","Two speakers with timestamps; nothing skipped in either test"],["A few one-letter slips: आणि वाणीच्या (आणीबाणीच्या), मिली बघत (मिलीभगत)","Three mixed-script glitches, such as अत्यंतtropical"],"Clear enough to use as meeting notes with light review.",1],
 ["Deepgram Nova-3","good","~10–15","~10–15",["Real Marathi, numbers and names right","Got आणीबाणीच्या and बुक्क्यांचा मार right where ElevenLabs slipped"],["Skipped two parts (about 30–40 s) of the 15-min audio","English misspelled: Wallet → Ollet, pan India → पॅनिटी, delimitation → डीलिपिटेशन","Mixed-script words like मास्टरstोक; invented a 4th speaker in test 1"],"Second best on text; the gaps are the main risk."],
 ["Speechmatics","good","~10–15","~15–20",["Cleanest native Marathi grammar and idioms","Names right; covered the whole audio"],["Numbers wrong: 120 → १२, and an invented ३००","English terms became other words: Wallet → ऑम्लेट (omelette), Bless → Whatsapp, consolidate → कोस्टल रोड","Invented a line (Continue Reading.); no speaker labels"],"Strong on pure Marathi, weak on the English words Fin9 meetings are full of."],
-["Gladia","poor","~30–40","40+",["Numbers mostly right","Some English terms right: delimitation, Operation Sindoor"],["Marathi written with Hindi spellings: है, नहीं, मज़े","Skipped the first 25 s of test 1 and several sections of test 2","Repeated lines; no speaker labels"],"May have auto-detected Hindi; untested with Marathi selected."],
-["AssemblyAI","poor","~35–45","~35–45",["Covered all the audio","Two speaker labels; some terms right"],["Marathi turned into Hindi: आहे → है, नाही → नहीं","Meaning-changing errors: मधुमेह (diabetes), संजय रोहित, सुंदर परीक्षा","English written in Devanagari, often wrong"],"Fin9's current provider; may have auto-detected Hindi."],
+["Gladia","poor","~30–40","40+",["Numbers mostly right","Some English terms right: delimitation, Operation Sindoor"],["Marathi written with Hindi spellings: है, नहीं, मज़े","Skipped the first 25 s of test 1 and several sections of test 2","Repeated lines; no speaker labels"],"Re-run with Marathi selected: almost identical output, same gaps and repeats."],
+["AssemblyAI","poor","~35–45","~35–45",["Covered all the audio","Two speaker labels; some terms right"],["Marathi turned into Hindi: आहे → है, नाही → नहीं","Meaning-changing errors: मधुमेह (diabetes), संजय रोहित, सुंदर परीक्षा","English written in Devanagari, often wrong"],"Fin9's current provider. Re-run with Marathi selected: only slightly better (~30–40 per 100), same name and Hindi errors."],
 ["Grok STT","bad","~20–30*","~25–30*",["Numbers right where present"],["Skipped about half of test 1 and 60% of test 2","Sentences cut and joined to unrelated parts","Marathi is not a supported language"],"Not usable for Marathi."],
 ["Deepgram Whisper","bad","~45–60","not tested",["Some numbers right"],["Bengali script and broken characters inside Marathi text","Large parts missing; invented a date (21 July)","Repeated garbage strings"],"Not usable; use Nova-3 if Deepgram is chosen."],
 ["Rev AI","bad","~35–45†","not tested",["Some numbers right in the first minutes"],["After 2.5 minutes, repeated one invented phrase for 12 minutes","Three speakers for a two-person talk"],"Not usable for Marathi."]];
