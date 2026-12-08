@@ -40,7 +40,7 @@ h2{font-size:clamp(26px,3vw,36px);max-width:30ch}
 .top a:hover,.top a:focus-visible{opacity:1;text-decoration:underline}
 @media(max-width:760px){.top nav{display:flex;gap:14px;overflow-x:auto;width:100%}.top a{flex:none}}
 </style>
-<header class="top"><div class="wrap"><b>Fin9 · Marathi speech-to-text</b><nav><a href="#method">How we tested</a> <a href="#ranking">Ranking</a> <a href="#models">Model by model</a> <a href="#checks">Clarity checks</a> <a href="#examples">Examples</a> <a href="#untested">AWS and Google</a> <a href="#pricing">Pricing</a> <a href="#switch">Switching</a> <a href="#why">Why ElevenLabs</a> <a href="#next">Next steps</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Fin9 · Marathi speech-to-text</b><nav><a href="#method">How we tested</a> <a href="#ranking">Ranking</a> <a href="#models">Model by model</a> <a href="#checks">Clarity checks</a> <a href="#examples">Examples</a> <a href="#untested">AWS and Google</a> <a href="#pricing">Pricing</a> <a href="#switch">Switching</a> <a href="#why">Why ElevenLabs</a></nav></div></header>
 
 <style>
 .hero{background:var(--hero);color:#e6f4f8}
@@ -228,23 +228,6 @@ code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;ove
 .two ul{margin:0;padding-left:1.1em;display:grid;gap:10px}
 footer{background:var(--hero);color:#b4ccd4;font-size:14px}
 </style>
-<section class="band" id="next"><div class="wrap">
-  <h2>Before rollout: one check on real Fin9 meetings</h2>
-  <div class="two">
-    <div><h3>Limits of this test</h3><ul>
-      <li>Two recordings, both with two speakers; no noisy meeting with three or more people yet.</li>
-      <li>Error rates are careful estimates from reading the transcripts, not measured word error rate.</li>
-      <li>Gladia and AssemblyAI were re-run with Marathi selected explicitly; their output barely changed, so their weakness is the Marathi model itself, not language detection.</li>
-      <li>AWS Transcribe, Google Chirp 3 and Recall.ai's built-in transcription were not tested.</li>
-    </ul></div>
-    <div><h3>Next steps</h3><ul>
-      <li>Run 1–2 real Fin9 meetings through ElevenLabs, Deepgram Nova-3 and Speechmatics.</li>
-      <li>Hand-correct 1–2 minutes of the 15-minute audio and measure the exact error rate.</li>
-      <li>When time allows, run the 15-minute audio through AWS Transcribe and Google Chirp 3 (<code>mr-IN</code>, speaker labels on).</li>
-      <li>If ElevenLabs holds up, add its API key in Recall.ai and switch Fin9's transcription provider.</li>
-    </ul></div>
-  </div>
-</div></section>
 <footer class="band" style="padding-block:24px"><div class="wrap">Fin9 · Marathi speech-to-text evaluation · Test 1: 6.5-minute two-speaker conversation · Test 2: 15-minute two-speaker political debate · Prices are December 2026 list prices · December 2026</div></footer>
 
 <script>
