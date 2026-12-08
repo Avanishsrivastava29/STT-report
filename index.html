@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marathi STT Final Report</title>
-<meta name="claude:search" content="A clear final report on which speech-to-text model transcribes Marathi best, recommending ElevenLabs Scribe. It shows a verdict, one ranking table of eight models across two audio tests, notes on untested AWS Transcribe and Google Chirp 3, a clarity checklist, side-by-side transcript examples, pricing per meeting hour and reasons to choose. Clean white and ink layout with a pink accent, like a vendor benchmark or evaluation summary.">
+<meta name="claude:search" content="A clear final report on which speech-to-text model transcribes Marathi best, recommending ElevenLabs Scribe. It explains the test method, then shows a verdict, a ranking table of eight models across two audio tests, model-by-model strengths and errors, notes on untested AWS Transcribe and Google Chirp 3, steps to switch providers in Recall.ai, a glossary, a clarity checklist, side-by-side transcript examples, pricing per meeting hour and reasons to choose. Clean white and ink layout with a pink accent, like a vendor benchmark or evaluation summary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ h2{font-size:clamp(26px,3vw,36px);max-width:30ch}
 .top a:hover,.top a:focus-visible{opacity:1;text-decoration:underline}
 @media(max-width:760px){.top nav{display:flex;gap:14px;overflow-x:auto;width:100%}.top a{flex:none}}
 </style>
-<header class="top"><div class="wrap"><b>Fin9 · Marathi speech-to-text</b><nav><a href="#ranking">Ranking</a> <a href="#checks">Clarity checks</a> <a href="#examples">Examples</a> <a href="#untested">AWS and Google</a> <a href="#pricing">Pricing</a> <a href="#why">Why ElevenLabs</a> <a href="#next">Next steps</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Fin9 · Marathi speech-to-text</b><nav><a href="#method">How we tested</a> <a href="#ranking">Ranking</a> <a href="#models">Model by model</a> <a href="#checks">Clarity checks</a> <a href="#examples">Examples</a> <a href="#untested">AWS and Google</a> <a href="#pricing">Pricing</a> <a href="#switch">Switching</a> <a href="#why">Why ElevenLabs</a> <a href="#next">Next steps</a></nav></div></header>
 
 <style>
 .hero{background:var(--hero);color:#e6f4f8}
@@ -61,6 +61,25 @@ h2{font-size:clamp(26px,3vw,36px);max-width:30ch}
     <div><strong>3×</strong><span>fewer errors than the next best models</span></div>
     <div><strong>0</strong><span>parts of the audio skipped</span></div>
     <div><strong>~$0.70</strong><span>per meeting hour with Recall.ai</span></div>
+  </div>
+</div></section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px;margin-top:24px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.box h3{font-size:19px;margin-bottom:8px}
+.box p{margin:0;color:var(--mute);font-size:15px}
+.box ul{margin:8px 0 0;padding-left:1.1em;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.box .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+</style>
+<section class="band alt" id="method"><div class="wrap">
+  <h2>How we tested</h2>
+  <p class="lead">Each model transcribed the same two recordings. We read every transcript line by line against the others and the context, counted clearly wrong words, and checked six things meeting notes depend on.</p>
+  <div class="grid3">
+    <div class="box"><div class="meta"><span class="tag">Test 1</span><span class="tag">6.5 min</span><span class="tag">2 speakers</span></div><h3>Everyday conversation</h3><p>A relaxed two-person Marathi talk with many English words mixed in (wallet, energy, bless, practical example). Tests code-switching, the way Fin9 users really speak.</p></div>
+    <div class="box"><div class="meta"><span class="tag">Test 2</span><span class="tag">15 min</span><span class="tag">2 speakers</span></div><h3>Fast political debate</h3><p>A podcast-style argument with interruptions, dozens of names (Sharad Pawar, Sanjay Raut, Devendra Fadnavis), numbers (80, 120, 33%) and English terms (delimitation, consolidate, Operation Sindoor). The harder, more telling test.</p></div>
+    <div class="box"><h3>What we scored</h3><ul><li>Wrong words per 100, estimated by reading</li><li>Marathi written as Marathi, not Hindi</li><li>Names and numbers</li><li>English terms</li><li>Speaker labels</li><li>Whether any audio was skipped or text invented</li></ul></div>
   </div>
 </div></section>
 
@@ -96,7 +115,24 @@ tr.win .mini span i{background:var(--pink)}
 .dot::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
 .y{color:var(--ok)}.p{color:var(--part)}.n{color:var(--no)}
 </style>
-<section class="band alt" id="checks"><div class="wrap">
+<style>
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(20em,1fr));gap:18px;margin-top:24px}
+.mc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.mc.win{border:2px solid var(--pink)}
+.mc header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mc h3{font-size:20px}
+.mc .nums{font-size:14px;color:var(--mute)}
+.mc b.l{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.mc ul{margin:0;padding-left:1.1em;font-size:15px;display:grid;gap:3px}
+.mc .note{font-size:14px;color:var(--mute);margin:0}
+</style>
+<section class="band alt" id="models"><div class="wrap">
+  <h2>Model by model: what each got right and wrong</h2>
+  <p class="lead">Real examples from the two transcripts. Ordered by rank.</p>
+  <div class="mcards" id="mcards"></div>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap">
   <h2>Clear Marathi means passing six checks. Only ElevenLabs passed all six.</h2>
   <p class="lead">Few errors is not enough for meeting notes. A transcript must stay Marathi, get names and numbers right, keep English terms readable, say who spoke, and cover the whole meeting. Results from the 15-minute test.</p>
   <div class="tbl" style="margin-top:24px"><table class="stack">
@@ -104,9 +140,10 @@ tr.win .mini span i{background:var(--pink)}
     <tbody id="checkrows"></tbody>
   </table></div>
   <p class="k" style="margin-top:12px"><span class="dot y">Yes</span> &nbsp; <span class="dot p">Partly</span> &nbsp; <span class="dot n">No</span> &nbsp; · Grok showed speaker labels in its app, but they were not in the copied text, so they could not be checked.</p>
+  <p class="k" style="margin-top:8px"><b>About speaker labels:</b> in online meetings (Zoom, Meet, Teams) Recall.ai identifies who is speaking from the meeting platform itself, so a provider's own speaker labels matter mainly for in-person or single-microphone recordings, like these two tests and meetings recorded on a phone in the Fin9 app.</p>
 </div></section>
 
-<section class="band" id="examples"><div class="wrap">
+<section class="band alt" id="examples"><div class="wrap">
   <h2>The same six lines, as each model wrote them</h2>
   <p class="lead">From the 15-minute debate. ElevenLabs got all six right; no other model did.</p>
   <div class="tbl" style="margin-top:24px"><table class="stack">
@@ -126,7 +163,7 @@ tr.win .mini span i{background:var(--pink)}
 .card p{margin:14px 0 0;color:var(--mute);font-size:15px}
 @media(max-width:420px){.card dl{grid-template-columns:minmax(0,1fr)}.card dd{margin-bottom:6px}}
 </style>
-<section class="band alt" id="untested"><div class="wrap">
+<section class="band" id="untested"><div class="wrap">
   <h2>Not tested yet: AWS Transcribe and Google Chirp 3</h2>
   <p class="lead">Both list Marathi and both work with Recall.ai, but neither has been run on our recordings. On paper, each costs more than ElevenLabs, and AWS cannot do live Marathi at all.</p>
   <div class="cards">
@@ -139,7 +176,7 @@ tr.win .mini span i{background:var(--pink)}
   </div>
 </div></section>
 
-<section class="band" id="pricing"><div class="wrap">
+<section class="band alt" id="pricing"><div class="wrap">
   <h2>The best model costs about $0.70 per meeting hour, only cents more than the ones that fail</h2>
   <p class="lead">Recall.ai charges $0.50 per recording hour no matter which provider Fin9 uses. The transcription provider adds $0.10 to $0.96 on top.</p>
   <div class="tbl" style="margin-top:24px"><table class="stack">
@@ -156,6 +193,29 @@ tr.win .mini span i{background:var(--pink)}
 .why b{display:block;font-size:18px;margin-bottom:4px}
 .why span{color:var(--mute)}
 </style>
+<style>
+.steps{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.steps li::before{content:counter(s);font:700 22px/1.2 "Space Grotesk",sans-serif;color:var(--pink)}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--mute);font-size:15px}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+</style>
+<section class="band" id="switch"><div class="wrap">
+  <h2>Switching Fin9 from AssemblyAI to ElevenLabs is a small config change in Recall.ai</h2>
+  <p class="lead">Recall.ai returns the same transcript format whichever provider is used, so the rest of Fin9's code stays as it is.</p>
+  <ol class="steps">
+    <li><div><b>Add the ElevenLabs API key in Recall.ai</b><span>Create a key in ElevenLabs and add it in the Recall.ai transcription dashboard. Recall regions are separate, so add it in every region Fin9 uses.</span></div></li>
+    <li><div><b>Change the provider in two requests</b><span>In Create Bot (real-time) and Create Async Transcript (post-meeting), replace the AssemblyAI provider (<code>assembly_ai_v3_streaming</code>, <code>assembly_ai_async</code>) with the ElevenLabs provider and set the language to Marathi. Exact field names are in Recall's API reference.</span></div></li>
+    <li><div><b>Roll out to Marathi meetings first</b><span>Choose the provider by meeting language: ElevenLabs for Marathi, AssemblyAI for the rest. Compare for 1–2 weeks, then switch fully.</span></div></li>
+  </ol>
+  <div class="grid3">
+    <div class="box"><h3>Check: Desktop SDK live</h3><p>Recall's ElevenLabs page lists real-time support for the Desktop Recording SDK, but its Desktop SDK real-time table marks ElevenLabs as not supported. Test this before relying on live Marathi in the desktop app. Meeting bots and post-meeting transcripts are supported.</p></div>
+    <div class="box"><h3>Check: provider-specific fields</h3><p>The normal transcript is unchanged. Any code that reads AssemblyAI-only fields from <code>transcript.provider_data</code> needs updating.</p></div>
+    <div class="box"><h3>Check: billing and limits</h3><p>Fin9 brings its own key, so ElevenLabs bills directly (~$0.20–0.22/hr). Confirm the ElevenLabs account's concurrency limit covers peak meetings.</p></div>
+  </div>
+</div></section>
+
 <section class="band alt" id="why"><div class="wrap">
   <h2>Why Fin9 should choose ElevenLabs Scribe v3</h2>
   <ol class="why" id="whylist"></ol>
@@ -168,7 +228,19 @@ tr.win .mini span i{background:var(--pink)}
 .two ul{margin:0;padding-left:1.1em;display:grid;gap:10px}
 footer{background:var(--hero);color:#b4ccd4;font-size:14px}
 </style>
-<section class="band" id="next"><div class="wrap">
+<section class="band" id="glossary"><div class="wrap">
+  <h2>Terms used in this report</h2>
+  <div class="grid3">
+    <div class="box"><h3>Wrong words per 100</h3><p>Our estimate of how many words in every hundred were wrong, missing or extra. It approximates word error rate (WER) but was not measured against a hand-checked reference.</p></div>
+    <div class="box"><h3>Code-switching</h3><p>Mixing English words into Marathi sentences, as in "Wallet मध्ये पैसे आहेत". Most Fin9 meetings will have it.</p></div>
+    <div class="box"><h3>Speaker labels (diarization)</h3><p>Marking which person said each sentence. Recall.ai does this for online meetings; providers do it for single-microphone recordings.</p></div>
+    <div class="box"><h3>Batch vs real-time</h3><p>Batch transcribes a finished recording after the meeting. Real-time (streaming) transcribes while people are speaking, for live captions or a live assistant.</p></div>
+    <div class="box"><h3>BYOK</h3><p>Bring your own key: Fin9 adds its own provider API key in Recall.ai and pays the provider directly, on top of Recall's recording fee.</p></div>
+    <div class="box"><h3>Skipped audio and invented text</h3><p>Parts of the recording missing from the transcript, or words that were never said, such as Rev AI repeating one line for 12 minutes.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap">
   <h2>Before rollout: one check on real Fin9 meetings</h2>
   <div class="two">
     <div><h3>Limits of this test</h3><ul>
@@ -193,6 +265,17 @@ const rkH=["#","Model","Verdict","Wrong words per 100 (15-min)","6.5-min test","
 const B={best:"Best",good:"Good",poor:"Poor",bad:"Unusable"};
 const rank=[[1,"ElevenLabs Scribe","best",3,6,"~5–10","None","Yes, with timestamps","$0.70"],[2,"Deepgram Nova-3","good",10,15,"~10–15","2 short parts","Yes, but splits sentences","$0.81"],[3,"Speechmatics","good",10,15,"~15–20","None","No","$0.90"],[4,"Gladia","poor",30,40,"40+","Several parts","No","≈€0.27 + $0.50"],[5,"AssemblyAI","poor",35,45,"~35–45","None","Yes, but splits turns","$0.65"],[6,"Grok STT","bad",20,30,"~25–30","About 60% of audio","Not in copied text","$0.60"],[7,"Deepgram Whisper","bad",45,60,"not tested","Large parts","Partly","$0.79"],[8,"Rev AI","bad",35,45,"not tested","About 85%: one line repeated for 12 min","3 speakers for 2 people","$0.70"]];
 document.getElementById("rank").innerHTML=rank.map(([r,n,v,lo,hi,t6,skip,spk,c])=>`<tr${r==1?' class="win"':""}><td class="rk" data-l="${rkH[0]}">${r}</td><td data-l="${rkH[1]}"><b>${n}</b></td><td data-l="${rkH[2]}"><span class="badge b-${v}">${B[v]}</span></td><td data-l="${rkH[3]}"><div class="mini"><span><i style="width:${hi/60*100}%"></i></span><em>~${lo}–${hi}${r==6?"*":r==8?"†":""}</em></div></td><td data-l="${rkH[4]}" class="num">${t6}</td><td data-l="${rkH[5]}">${skip}</td><td data-l="${rkH[6]}">${spk}</td><td data-l="${rkH[7]}" class="num">${c}</td></tr>`).join("")+`<tr><td colspan="8" class="k" style="border:0;padding-top:12px">* Grok's count covers only the ~40% of the audio it transcribed; it does not list Marathi as a supported language. † Rev AI's count covers only the first ~2.5 minutes; after that it repeated one invented phrase until the end. AWS Transcribe and Google Chirp 3 were not tested (see below).</td></tr>`;
+
+const mc=[
+["ElevenLabs Scribe v3","best","~3–6","~5–10",["Correct Marathi grammar and verb forms throughout","Every name and number right: संजय राऊत, सुप्रिया सुळे, एकशे वीस, 33%","English terms kept in Latin script: consolidate, Police Investigation, Operation Sindoor","Two speakers with timestamps; nothing skipped in either test"],["A few one-letter slips: आणि वाणीच्या (आणीबाणीच्या), मिली बघत (मिलीभगत)","Three mixed-script glitches, such as अत्यंतtropical"],"Clear enough to use as meeting notes with light review.",1],
+["Deepgram Nova-3","good","~10–15","~10–15",["Real Marathi, numbers and names right","Got आणीबाणीच्या and बुक्क्यांचा मार right where ElevenLabs slipped"],["Skipped two parts (about 30–40 s) of the 15-min audio","English misspelled: Wallet → Ollet, pan India → पॅनिटी, delimitation → डीलिपिटेशन","Mixed-script words like मास्टरstोक; invented a 4th speaker in test 1"],"Second best on text; the gaps are the main risk."],
+["Speechmatics","good","~10–15","~15–20",["Cleanest native Marathi grammar and idioms","Names right; covered the whole audio"],["Numbers wrong: 120 → १२, and an invented ३००","English terms became other words: Wallet → ऑम्लेट (omelette), Bless → Whatsapp, consolidate → कोस्टल रोड","Invented a line (Continue Reading.); no speaker labels"],"Strong on pure Marathi, weak on the English words Fin9 meetings are full of."],
+["Gladia","poor","~30–40","40+",["Numbers mostly right","Some English terms right: delimitation, Operation Sindoor"],["Marathi written with Hindi spellings: है, नहीं, मज़े","Skipped the first 25 s of test 1 and several sections of test 2","Repeated lines; no speaker labels"],"May have auto-detected Hindi; untested with Marathi selected."],
+["AssemblyAI","poor","~35–45","~35–45",["Covered all the audio","Two speaker labels; some terms right"],["Marathi turned into Hindi: आहे → है, नाही → नहीं","Meaning-changing errors: मधुमेह (diabetes), संजय रोहित, सुंदर परीक्षा","English written in Devanagari, often wrong"],"Fin9's current provider; may have auto-detected Hindi."],
+["Grok STT","bad","~20–30*","~25–30*",["Numbers right where present"],["Skipped about half of test 1 and 60% of test 2","Sentences cut and joined to unrelated parts","Marathi is not a supported language"],"Not usable for Marathi."],
+["Deepgram Whisper","bad","~45–60","not tested",["Some numbers right"],["Bengali script and broken characters inside Marathi text","Large parts missing; invented a date (21 July)","Repeated garbage strings"],"Not usable; use Nova-3 if Deepgram is chosen."],
+["Rev AI","bad","~35–45†","not tested",["Some numbers right in the first minutes"],["After 2.5 minutes, repeated one invented phrase for 12 minutes","Three speakers for a two-person talk"],"Not usable for Marathi."]];
+document.getElementById("mcards").innerHTML=mc.map(([n,v,a,b,good,bad,note,w])=>`<article class="mc${w?" win":""}"><header><h3>${n}</h3><span class="badge b-${v}">${B[v]}</span></header><div class="nums">Wrong words per 100: <b>${a}</b> (15-min) · <b>${b}</b> (6.5-min)</div><div><b class="l">Got right</b><ul class="mr">${good.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><b class="l">Got wrong</b><ul class="mr">${bad.map(x=>`<li>${x}</li>`).join("")}</ul></div><p class="note">${note}</p></article>`).join("");
 
 const L={y:"Yes",p:"Partly",n:"No"};
 const ckH=["Model","Writes Marathi, not Hindi","Names right","Numbers right","English terms readable","Speakers labelled","Whole audio"];
